@@ -60,34 +60,41 @@
   // 1.5 画像アセット（外部WebPファイル）とプリロード管理
   // =========================================================================
   const ASSET_PATHS = {
-    'anemone': 'assets/img/anemone.webp',
-    'boss': 'assets/img/boss.webp',
-    'chochin_ankou': 'assets/img/chochin_ankou.webp',
-    'coelacanth': 'assets/img/coelacanth.webp',
-    'daiouika': 'assets/img/daiouika.webp',
-    'demenigisu': 'assets/img/demenigisu.webp',
-    'fukurounagi': 'assets/img/fukurounagi.webp',
-    'hadakaiwashi': 'assets/img/hadakaiwashi.webp',
-    'hakofugu': 'assets/img/hakofugu.webp',
-    'iwashi_school': 'assets/img/iwashi_school.webp',
-    'jellyfish': 'assets/img/jellyfish.webp',
-    'kinmedai': 'assets/img/kinmedai.webp',
-    'manbou': 'assets/img/manbou.webp',
-    'mitsukurizame': 'assets/img/mitsukurizame.webp',
-    'nautilus': 'assets/img/nautilus.webp',
-    'part_battery': 'assets/img/part_battery.webp',
-    'part_bumper_circle': 'assets/img/part_bumper_circle.webp',
-    'part_bumper_tri': 'assets/img/part_bumper_tri.webp',
-    'part_detonator': 'assets/img/part_detonator.webp',
-    'part_kicker': 'assets/img/part_kicker.webp',
-    'part_rebound_wall': 'assets/img/part_rebound_wall.webp',
-    'part_spinner': 'assets/img/part_spinner.webp',
-    'part_split': 'assets/img/part_split.webp',
-    'part_warp_gate': 'assets/img/part_warp_gate.webp',
-    'ryugu_no_tsukai': 'assets/img/ryugu_no_tsukai.webp',
-    'aquarium_bg': 'assets/img/aquarium_bg.webp',
-    'board_bg': 'assets/img/board_bg.webp',
-    'mystery_shell': 'assets/img/mystery_shell.webp',
+    'anemone': 'assets/img/fpart_mana_orb.webp',
+    'boss': 'assets/img/enemy_dragon.webp',
+    'enemy_slime': 'assets/img/enemy_slime.webp',
+    'enemy_goblin': 'assets/img/enemy_goblin.webp',
+    'enemy_golem': 'assets/img/enemy_golem.webp',
+    'enemy_mimic': 'assets/img/enemy_mimic.webp',
+    'enemy_gargoyle': 'assets/img/enemy_gargoyle.webp',
+    'enemy_knight': 'assets/img/enemy_knight.webp',
+    'enemy_dragon': 'assets/img/enemy_dragon.webp',
+    'chochin_ankou': 'assets/img/spirit_violet.webp',
+    'coelacanth': 'assets/img/spirit_azure.webp',
+    'daiouika': 'assets/img/spirit_crimson.webp',
+    'demenigisu': 'assets/img/spirit_emerald.webp',
+    'fukurounagi': 'assets/img/spirit_violet.webp',
+    'hadakaiwashi': 'assets/img/spirit_azure.webp',
+    'hakofugu': 'assets/img/spirit_gold.webp',
+    'iwashi_school': 'assets/img/spirit_azure.webp',
+    'jellyfish': 'assets/img/spirit_emerald.webp',
+    'kinmedai': 'assets/img/spirit_crimson.webp',
+    'manbou': 'assets/img/spirit_gold.webp',
+    'mitsukurizame': 'assets/img/spirit_crimson.webp',
+    'nautilus': 'assets/img/spirit_gold.webp',
+    'ryugu_no_tsukai': 'assets/img/spirit_gold.webp',
+    'part_battery': 'assets/img/fpart_thunder_crystal.webp',
+    'part_bumper_circle': 'assets/img/fpart_mana_orb.webp',
+    'part_bumper_tri': 'assets/img/fpart_rune_prism.webp',
+    'part_detonator': 'assets/img/fpart_flame_core.webp',
+    'part_kicker': 'assets/img/fpart_holy_sword.webp',
+    'part_rebound_wall': 'assets/img/fpart_aegis_wall.webp',
+    'part_spinner': 'assets/img/fpart_wind_circle.webp',
+    'part_split': 'assets/img/fpart_mirror_gem.webp',
+    'part_warp_gate': 'assets/img/fpart_astral_gate.webp',
+    'aquarium_bg': 'assets/img/fantasy_bg_sanctuary.webp',
+    'board_bg': 'assets/img/fantasy_bg_citadel.webp',
+    'mystery_shell': 'assets/img/fantasy_chest.webp',
     'mut_blast_jelly': 'assets/img/mut_blast_jelly.webp',
     'mut_gravity_pearl': 'assets/img/mut_gravity_pearl.webp',
     'mut_plasma_vent': 'assets/img/mut_plasma_vent.webp',
@@ -110,51 +117,51 @@
     return (img && img.complete && img.naturalWidth > 0) ? img : null;
   }
 
-  // 魚パッシブ効果グループ（5系統・ラン中のみ有効・同系統は重複しない）
+  // 精霊パッシブ効果グループ（5系統・冒険中のみ有効・同系統は重複しない）
   const FISH_GROUPS = {
     luminescent: {
       id: 'luminescent',
-      name: '発光',
-      icon: '💡',
-      shortText: '発光(+10%)',
-      effectDesc: '全パーツの基礎スコア +10%'
+      name: '星光',
+      icon: '✨',
+      shortText: '星光(+10%)',
+      effectDesc: '全魔法陣の基礎スコア +10%'
     },
     school: {
       id: 'school',
-      name: '群れ',
-      icon: '🐟',
-      shortText: '群れ(渦+25%)',
-      effectDesc: '海流の渦（スピナー）の加点 +25%'
+      name: '疾風',
+      icon: '🍃',
+      shortText: '疾風(陣+25%)',
+      effectDesc: '風の魔法陣（スピナー）の加点 +25%'
     },
     guard: {
       id: 'guard',
-      name: '守り',
+      name: '聖盾',
       icon: '🛡️',
-      shortText: '守り(ｾｰﾊﾞｰ+1)',
-      effectDesc: 'ボールセーバーの発動回数 +1（ラン中）'
+      shortText: '聖盾(加護+1)',
+      effectDesc: '落下時の聖なる加護（セーバー）回数 +1'
     },
     giant: {
       id: 'giant',
-      name: '大物',
+      name: '古龍',
       icon: '👑',
-      shortText: '大物(上限+0.5)',
+      shortText: '古龍(上限+0.5)',
       effectDesc: 'コンボ倍率の上限が +0.5倍（最大×3.50）'
     },
     agile: {
       id: 'agile',
-      name: '俊敏',
+      name: '雷迅',
       icon: '⚡',
-      shortText: '俊敏(反発UP)',
+      shortText: '雷迅(反発UP)',
       effectDesc: 'フリッパーの反発が少し強くなる'
     }
   };
 
-  // 全12種の深海魚カタログ（通常5種・レア4種・激レア3種）
+  // 全12種の魔法精霊カタログ（通常5種・レア4種・激レア3種）
   const FISH_CATALOG = [
     // 通常 (100pt)
     {
       id: 'kinmedai',
-      name: 'キンメダイ',
+      name: '紅蓮ピクシー',
       rarity: 'normal',
       rarityLabel: '通常',
       points: 100,
@@ -162,16 +169,16 @@
       r: 15,
       speed: 52,
       bandY: [155, 240],
-      bandHint: '上層〜中上層（水深200m付近）を泳ぐ',
+      bandHint: '聖域の上層〜中上層を軽やかに舞う',
       color: '#ff4d6d',
       subColor: '#ffd166',
       group: 'school',
       shape: 'round_fish',
-      desc: '金色に輝く大きな目を持つ深海の赤い宝石。'
+      desc: '小さな炎の羽を持つ元気な森の妖精。'
     },
     {
       id: 'hakofugu',
-      name: 'ハコフグ',
+      name: '黄金シルフ',
       rarity: 'normal',
       rarityLabel: '通常',
       points: 100,
@@ -179,16 +186,16 @@
       r: 15,
       speed: 44,
       bandY: [120, 210],
-      bandHint: '光が届く上層エリアをのんびり泳ぐ',
+      bandHint: '光が差し込む上層エリアをのんびり漂う',
       color: '#ffd166',
       subColor: '#fff3b0',
       group: 'guard',
       shape: 'box_fish',
-      desc: '硬い甲羅のような皮膚で身を守る四角い働き者。'
+      desc: '黄金の魔力粉で冒険者を守る優しい光の精霊。'
     },
     {
       id: 'manbou',
-      name: 'マンボウ',
+      name: '聖樹ドリアード',
       rarity: 'normal',
       rarityLabel: '通常',
       points: 100,
@@ -201,11 +208,11 @@
       subColor: '#caf0f8',
       group: 'guard',
       shape: 'sunfish',
-      desc: '巨大な体で海流に身を任せる温厚な深海散歩者。'
+      desc: '古代遺跡の聖樹に宿る穏やかな守護精霊。'
     },
     {
       id: 'iwashi_school',
-      name: 'イワシの群れ',
+      name: '蒼風フェアリー',
       rarity: 'normal',
       rarityLabel: '通常',
       points: 100,
@@ -213,16 +220,16 @@
       r: 16,
       speed: 60,
       bandY: [105, 195],
-      bandHint: '最上層〜上層を群れで素早く横切る',
+      bandHint: '最上層〜上層を風のように素早く横切る',
       color: '#48cae4',
       subColor: '#ade8f4',
       group: 'school',
       shape: 'school',
-      desc: '一糸乱れぬ動きで一つの巨大な生き物のように泳ぐ群れ。'
+      desc: 'そよ風に乗って遺跡を駆け巡る蒼い妖精たち。'
     },
     {
       id: 'hadakaiwashi',
-      name: 'ハダカイワシ',
+      name: '星屑ウィスプ',
       rarity: 'normal',
       rarityLabel: '通常',
       points: 100,
@@ -230,17 +237,17 @@
       r: 13,
       speed: 64,
       bandY: [220, 340],
-      bandHint: '中層の薄暗い水域を群れずに泳ぐ',
+      bandHint: '中層の静かな回廊を星のように漂う',
       color: '#56cfe1',
       subColor: '#72efdd',
       group: 'luminescent',
       shape: 'slim_fish',
-      desc: 'お腹の発光器で星空のように明滅する深海の常連。'
+      desc: '星明かりのように淡く明滅する魔力の精霊。'
     },
     // レア (300pt)
     {
       id: 'chochin_ankou',
-      name: 'チョウチンアンコウ',
+      name: '宵闇ルーンフェアリー',
       rarity: 'rare',
       rarityLabel: '★レア',
       points: 300,
@@ -248,16 +255,16 @@
       r: 13,
       speed: 74,
       bandY: [320, 440],
-      bandHint: '中層〜深層（水深400m付近）の暗闇を泳ぐ',
+      bandHint: '中層〜深層の紫の魔法灯のあたりを舞う',
       color: '#9d4edd',
       subColor: '#70f5ff',
       group: 'luminescent',
       shape: 'angler',
-      desc: '頭上の発光ルアーで獲物を誘い込む深海の狩人。'
+      desc: '古代ルーンの魔力を操る神秘的な紫翼の妖精。'
     },
     {
       id: 'demenigisu',
-      name: 'デメニギス',
+      name: '翠玉エルフ精霊',
       rarity: 'rare',
       rarityLabel: '★レア',
       points: 300,
@@ -265,16 +272,16 @@
       r: 12,
       speed: 78,
       bandY: [280, 400],
-      bandHint: '中層の静かな水域を水平に滑るように泳ぐ',
-      color: '#38b000',
-      subColor: '#70e000',
+      bandHint: '中層の静かな空間を滑るように飛ぶ',
+      color: '#2ee6a6',
+      subColor: '#72efdd',
       group: 'luminescent',
       shape: 'barreleye',
-      desc: '透明なドーム状の頭部の中に緑色の管状眼を持つ神秘の魚。'
+      desc: 'エメラルドの結晶羽根を持つ気高き森の精霊。'
     },
     {
       id: 'fukurounagi',
-      name: 'フクロウナギ',
+      name: '紫電ニンフ',
       rarity: 'rare',
       rarityLabel: '★レア',
       points: 300,
@@ -282,16 +289,16 @@
       r: 12,
       speed: 86,
       bandY: [370, 485],
-      bandHint: '深層エリアをくねりながら高速で横切る',
+      bandHint: '深層エリアを稲妻のように高速で横切る',
       color: '#f72585',
       subColor: '#b5179e',
       group: 'agile',
       shape: 'eel',
-      desc: '自分の体よりも大きな獲物を丸呑みする巨大な口を持つ深海ウナギ。'
+      desc: '魔力の奔流を自在に駆ける俊敏な雷精霊。'
     },
     {
       id: 'mitsukurizame',
-      name: 'ミツクリザメ',
+      name: '紅翼ヴァルキリー霊',
       rarity: 'rare',
       rarityLabel: '★レア',
       points: 300,
@@ -304,12 +311,12 @@
       subColor: '#ffb3c1',
       group: 'agile',
       shape: 'shark',
-      desc: '長く突き出た吻と飛び出す顎を持つ「生きた化石」ゴブリンシャーク。'
+      desc: '戦乙女の祝福を授ける紅い光の精霊。'
     },
     // 激レア (1000pt)
     {
       id: 'ryugu_no_tsukai',
-      name: 'リュウグウノツカイ',
+      name: '天界セラフィム',
       rarity: 'ssr',
       rarityLabel: '★★激レア',
       points: 1000,
@@ -317,16 +324,16 @@
       r: 11,
       speed: 112,
       bandY: [180, 360],
-      bandHint: '中上層〜中層を銀色の閃光のように高速通過する',
-      color: '#e0fbfc',
+      bandHint: '中上層〜中層を黄金の閃光のように高速通過する',
+      color: '#ffe082',
       subColor: '#ff2a85',
       group: 'giant',
       shape: 'oarfish',
-      desc: '赤い背びれの冠と白銀の長い体を持つ、竜宮城からの神秘の使者。'
+      desc: '聖なる光の翼を広げ、奇跡を運ぶ伝説の上位精霊。'
     },
     {
       id: 'coelacanth',
-      name: 'シーラカンス',
+      name: '星界アストラル霊',
       rarity: 'ssr',
       rarityLabel: '★★激レア',
       points: 1000,
@@ -334,16 +341,16 @@
       r: 11,
       speed: 105,
       bandY: [410, 505],
-      bandHint: '深層〜海溝の底近くを力強く泳ぐ',
-      color: '#3a86ff',
+      bandHint: '深層〜神殿の祭壇近くを気高く舞う',
+      color: '#4cc9f0',
       subColor: '#a2d2ff',
       group: 'giant',
       shape: 'coelacanth',
-      desc: '古生代から姿を変えずに深海を生き抜いてきた伝説の古代魚。'
+      desc: '星々の記憶を宿し、古代魔法時代から生きる星霊。'
     },
     {
       id: 'daiouika',
-      name: 'ダイオウイカ',
+      name: '不死鳥フェニックス霊',
       rarity: 'ssr',
       rarityLabel: '★★激レア',
       points: 1000,
@@ -351,330 +358,329 @@
       r: 11,
       speed: 118,
       bandY: [290, 460],
-      bandHint: '中層〜深層をジェット推進で超高速移動する',
-      color: '#ff4d4d',
+      bandHint: '中層〜深層を紅蓮の軌跡を描いて超高速移動する',
+      color: '#ff6b4a',
       subColor: '#ffd166',
       group: 'giant',
       shape: 'squid',
-      desc: '深海の闇を統べる巨大頭足類。驚異的な推進力で海溝を駆ける。'
+      desc: '永遠の炎を纏い、不滅の力を授ける伝説の火精霊。'
     }
   ];
 
-  // カード一覧（v1の10種：効果と数値は一切変更せず、深海の世界観へリスキン）
+  // カード一覧（王道ハイファンタジー：魔法陣・秘宝・ルーンオーブ強化）
   const CARD_CATALOG = [
     {
       id: 'bumper_circle',
-      name: '真珠貝（丸バンパー）',
-      shortName: '真珠貝',
+      name: '聖なるマナオーブ（丸バンパー）',
+      shortName: 'マナオーブ',
       category: 'part',
-      icon: '🦪',
-      color: '#ff5c8a',
+      icon: '🔮',
+      color: '#4cc9f0',
       weight: 16,
       basePt: 100,
-      desc: 'ヒットで 100×Lv 点。開閉する二枚貝が真珠光を放ち全方向に強く跳ね返す。'
+      desc: 'ヒットで🛡シールド獲得＋100×Lv点。聖なる魔力を放ち全方向に強く弾き返す。'
     },
     {
       id: 'bumper_tri',
-      name: '枝珊瑚（三角バンパー）',
-      shortName: '枝珊瑚',
+      name: 'ルーンプリズム（三角バンパー）',
+      shortName: 'ルーンプリズム',
       category: 'part',
-      icon: '🪸',
-      color: '#ff9e00',
+      icon: '🔺',
+      color: '#ff5c8a',
       weight: 14,
       basePt: 150,
-      desc: 'ヒットで 150×Lv 点。硬い枝サンゴの稜角がボールを斜めに強く跳ね返す。'
+      desc: 'ヒットで追撃魔弾＋150×Lv点。魔法結晶の稜角がオーブを鋭く斜めに跳ね返す。'
     },
     {
       id: 'kicker',
-      name: '熱水噴出孔（キッカー）',
-      shortName: '熱水噴出孔',
+      name: '戦士の聖剣（キッカー）',
+      shortName: '戦士の聖剣',
       category: 'part',
-      icon: '🌋',
-      color: '#20e3b2',
+      icon: '🗡️',
+      color: '#f5c542',
       weight: 14,
       basePt: 150,
-      desc: 'ヒットで 150×Lv 点。海底から噴き上がる熱水ジェットでボールを上層へ強く打ち上げる！'
+      desc: 'ヒットで強烈な追撃＋150×Lv点。聖剣の斬撃でオーブを上層へ力強く打ち上げる！'
     },
     {
       id: 'spinner',
-      name: '海流の渦（スピナー）',
-      shortName: '海流の渦',
+      name: '風の魔法陣（スピナー）',
+      shortName: '風の魔法陣',
       category: 'part',
       icon: '🌀',
-      color: '#00e5ff',
+      color: '#2ee6a6',
       weight: 13,
       basePt: 30,
-      desc: '通過で 30×Lv 点を連続加算し、渦巻き水流でボールを少し加速する。'
+      desc: '通過で30×Lv点を連続加算＆追撃し、風の魔力でオーブを加速する。'
     },
     {
       id: 'rebound_wall',
-      name: '岩礁（リバウンド壁）',
-      shortName: '岩礁',
+      name: '守護の聖壁（リバウンド壁）',
+      shortName: '守護の聖壁',
       category: 'part',
-      icon: '🪨',
-      color: '#ffd97d',
+      icon: '🛡️',
+      color: '#70f5ff',
       weight: 12,
       basePt: 50,
-      desc: '小型の斜め海底岩礁。ヒットで 50×Lv 点。海流とボールの軌道を変える。'
+      desc: '防御特化の魔法障壁。ヒットで🛡シールド獲得＋50×Lv点。オーブの軌道を操る。'
     },
     {
       id: 'warp_gate',
-      name: '渦潮（ワープゲート）',
-      shortName: '渦潮',
+      name: '次元ポータル（ワープゲート）',
+      shortName: '次元ポータル',
       category: 'part',
-      icon: '🌊',
-      color: '#a855f7',
+      icon: '🌌',
+      color: '#b388ff',
       weight: 11,
       basePt: 300,
-      desc: '2スロットを使う連結渦潮。片方に入るともう片方から同じ速度で出現し 300×Lv 点！'
+      desc: '2スロットを使う転移魔法陣。片方に入るともう片方へ空間転移し 300×Lv 点！'
     },
     {
       id: 'detonator',
-      name: '起爆ウニ（連鎖起爆）',
-      shortName: '起爆ウニ',
+      name: '爆炎の魔石（連鎖起爆）',
+      shortName: '爆炎の魔石',
       category: 'part',
-      icon: '💥',
+      icon: '🔥',
       color: '#ff4d6d',
       weight: 14,
       basePt: 80,
-      desc: 'ヒットで 80×Lv 点＆カウント+1。3回目のヒットで起爆し、周囲（140px以内）の全パーツを強制起動して連鎖させる！'
+      desc: 'ヒットで80×Lv点＆カウント+1。3回目のヒットで爆発し、周囲(140px)の全魔法陣を連鎖起動！'
     },
     {
       id: 'battery',
-      name: '蓄電クラゲ（充電放出）',
-      shortName: '蓄電クラゲ',
+      name: '雷鳴クリスタル（蓄電放出）',
+      shortName: '雷鳴クリスタル',
       category: 'part',
       icon: '⚡',
-      color: '#00f5d4',
+      color: '#fde047',
       weight: 14,
       basePt: 25,
-      desc: '他のパーツが当たるたびに充電+1（最大10）。ヒットまたは強制起動で全放出し 25×充電数（充電0なら25点）×Lv 点！'
+      desc: '他パーツ発動で魔力蓄積+1（最大10）。ヒットまたは強制起動で雷撃全放出！'
     },
     {
       id: 'split',
-      name: '分裂クラゲ（ミニボール生成）',
-      shortName: '分裂クラゲ',
+      name: '精霊の鏡珠（ミニオーブ分裂）',
+      shortName: '精霊の鏡珠',
       category: 'part',
-      icon: '🪼',
+      icon: '✨',
       color: '#72efdd',
       weight: 14,
       basePt: 100,
-      desc: 'ヒットで 100×Lv 点＆ミニボール2個（12秒持続・最大4個）に分裂！（クールダウン10秒／強制起動でも分裂可）'
+      desc: 'ヒットで100×Lv点＆ミニオーブ2個（12秒・最大4個）に分裂！（CD10秒／強制起動可）'
     },
     {
       id: 'upgrade_chip',
-      name: '深海結晶（強化チップ）',
-      shortName: '深海結晶',
+      name: '賢者の結晶（魔法陣強化）',
+      shortName: '賢者の結晶',
       category: 'instant_target',
       icon: '💠',
-      color: '#20e3b2',
+      color: '#2ee6a6',
       weight: 10,
       basePt: 0,
-      desc: '既存パーツ1つのレベルを +1 する（配置フェーズで対象を選ぶ・最大Lv3）。'
+      desc: '設置済み魔法陣1つのレベルを +1 する（配置フェーズで対象を選択・最大Lv3）。'
     },
     {
       id: 'extra_ball',
-      name: '追加真珠（追加ボール）',
-      shortName: '追加真珠',
+      name: '祝福の聖杯（最大HP+10）',
+      shortName: '祝福の聖杯',
       category: 'instant',
-      icon: '⚪',
+      icon: '🏆',
       color: '#ffffff',
       weight: 7,
       basePt: 0,
-      desc: 'このランの毎ラウンド残りボール +1（最大で+2回まで取得可）。'
+      desc: '冒険者の最大HP +10 ＆ HPを10回復する（最大2回まで）。'
     },
     {
       id: 'score_booster',
-      name: '海神の祝福（スコアブースター）',
-      shortName: '海神の祝福',
+      name: '王家の紋章（魔力増幅）',
+      shortName: '王家の紋章',
       category: 'instant',
-      icon: '🔱',
-      color: '#ffd97d',
+      icon: '👑',
+      color: '#f5c542',
       weight: 10,
       basePt: 0,
-      desc: 'このランの全獲得スコアに +10%（重ね掛け可）。'
+      desc: 'ルーンオーブ攻撃力 +1 ＆ 全獲得スコア +10%（重ね掛け可）。'
     },
     {
       id: 'flipper_up',
-      name: '海流フィン強化（フリッパー強化）',
-      shortName: '海流フィン強化',
+      name: '聖騎士の剛腕（フリッパー強化）',
+      shortName: '聖騎士の剛腕',
       category: 'instant',
-      icon: '🐬',
-      color: '#00e5ff',
+      icon: '⚔️',
+      color: '#4cc9f0',
       weight: 9,
       basePt: 0,
-      desc: 'フリッパーが長く・強くなる（最大3回まで）。'
+      desc: 'フリッパーが長く・力強くなる（最大3回まで）。'
     },
     {
       id: 'ball_heavy',
-      name: '重真珠（ボールカード）',
-      shortName: '重真珠',
+      name: 'ミスリル鉄球（オーブ変化）',
+      shortName: 'ミスリル鉄球',
       category: 'ball',
       ballType: 'heavy',
       icon: '⚫',
       color: '#ffd166',
       weight: 7,
       basePt: 0,
-      desc: '【ボール変化】半径 9→11 に大型化！当てたときのパーツ・魚のスコア +25%。発射の最大パワーは少し下がる。'
+      desc: '【オーブ変化】半径 9→11 に大型化！パーツ・精霊スコア +25%。発射最大パワーは微減。'
     },
     {
       id: 'ball_bubble',
-      name: '泡玉（ボールカード）',
-      shortName: '泡玉',
+      name: '精霊の風球（オーブ変化）',
+      shortName: '精霊の風球',
       category: 'ball',
       ballType: 'bubble',
-      icon: '🫧',
+      icon: '🍃',
       color: '#70f5ff',
       weight: 7,
       basePt: 0,
-      desc: '【ボール変化】半径 9→8。重力 ×0.9 でふわりと舞い、フリッパーの反発 +10%！'
+      desc: '【オーブ変化】半径 9→8。重力 ×0.9 で軽やかに舞い、フリッパー反発 +10%！'
     },
     {
       id: 'ball_glow',
-      name: '発光玉（ボールカード）',
-      shortName: '発光玉',
+      name: '星光の聖珠（オーブ変化）',
+      shortName: '星光の聖珠',
       category: 'ball',
       ballType: 'glow',
       icon: '🌟',
       color: '#38f9d7',
       weight: 7,
       basePt: 0,
-      desc: '【ボール変化】強い生物発光で深海魚の取得範囲 +40%、さらに魚の獲得スコア +25%！'
+      desc: '【オーブ変化】聖なる星光で魔法精霊の取得範囲 +40%、さらに精霊スコア +25%！'
     },
     {
       id: 'ball_split',
-      name: '分裂真珠（ボールカード）',
-      shortName: '分裂真珠',
+      name: '幻影の魔球（オーブ変化）',
+      shortName: '幻影の魔球',
       category: 'ball',
       ballType: 'split_pearl',
       icon: '🔮',
       color: '#f472b6',
       weight: 6,
       basePt: 0,
-      desc: '【ボール変化】パーツに4回当たるたびに自動でミニボールを1球分裂生成！マルチボール祭り！'
+      desc: '【オーブ変化】魔法陣に4回当たるたび自動でミニオーブを1球分裂生成！'
     },
     {
       id: 'ball_magnet',
-      name: '磁石真珠（ボールカード）',
-      shortName: '磁石真珠',
+      name: '導きの星珠（オーブ変化）',
+      shortName: '導きの星珠',
       category: 'ball',
       ballType: 'magnet_pearl',
       icon: '🧲',
       color: '#ff9e00',
       weight: 6,
       basePt: 0,
-      desc: '【ボール変化】近くの深海魚・封印大貝・ジャックポットへカーブして吸い寄せられる！'
+      desc: '【オーブ変化】近くの敵モンスター・魔導宝箱・精霊へカーブして吸い寄せられる！'
     },
     {
       id: 'ball_atk_2',
-      name: '真珠研磨（攻撃力+2）',
-      shortName: '真珠研磨',
+      name: 'ルーン研磨（攻撃力+2）',
+      shortName: 'ルーン研磨',
       category: 'instant',
       icon: '⚔️',
       color: '#fde047',
       weight: 12,
       basePt: 0,
-      desc: '【ボール強化】ボールの基礎ダメージを永続で +2 する！（初期3 → 強化で大幅UP）'
+      desc: '【オーブ強化】ルーンオーブの基礎ダメージを永続で +2 する！（初期3 → 強化で大幅UP）'
     },
     {
       id: 'ball_atk_5',
-      name: '深淵の核（攻撃力+5）',
-      shortName: '深淵の核',
+      name: '竜殺しの魔核（攻撃力+5）',
+      shortName: '竜殺しの魔核',
       category: 'instant',
       icon: '🔥',
       color: '#ff5c8a',
       weight: 6,
       basePt: 0,
-      desc: '【レア強化】ボールの基礎ダメージを一気に +5 する！パーツ追撃ダメージも連動強化！'
+      desc: '【レア強化】ルーンオーブの基礎ダメージを一気に +5 する！魔法陣追撃も連動強化！'
     },
     {
       id: 'shield_boost',
-      name: '真珠殻の加護（防御強化）',
-      shortName: '真珠殻の加護',
+      name: '聖盾の加護（防御強化）',
+      shortName: '聖盾の加護',
       category: 'instant',
       icon: '🛡️',
       color: '#70f5ff',
       weight: 10,
       basePt: 0,
-      desc: '【防御アイテム】防御パーツの🛡シールド獲得量 +2 ＆ 最大HP +8（HPも+8回復）！'
+      desc: '【防御アイテム】防御魔法陣の🛡シールド獲得量 +2 ＆ 最大HP +8（HPも+8回復）！'
     },
     {
       id: 'relic_random',
-      name: '深海の遺物（レリック獲得）',
-      shortName: '深海の遺物',
+      name: '古代の秘宝（レリック獲得）',
+      shortName: '古代の秘宝',
       category: 'instant',
       icon: '🎁',
       color: '#c084fc',
       weight: 9,
       basePt: 0,
-      desc: '【レリック】未所持の強力な防御・攻撃レリックを1つ獲得する！'
+      desc: '【秘宝レリック】未所持の強力な防御・攻撃レリックを1つ獲得する！'
     }
   ];
 
-  // ローグライク：防御＆攻撃レリック一覧
+  // ローグライク：防御＆攻撃レリック一覧（王道ハイファンタジー秘宝）
   const RELIC_CATALOG = [
-    { id: 'pearl_shield',  name: '真珠の盾',       icon: '🛡️', color: '#70f5ff', price: 55, desc: '戦闘開始時に自動で 🛡シールド +10 を得る' },
-    { id: 'shell_flipper', name: '硬殻フリッパー', icon: '🐚', color: '#38bdf8', price: 60, desc: 'フリッパーで弾くたびに 🛡シールド +1' },
-    { id: 'bubble_thorns', name: '泡のトゲ鎧',     icon: '🫧', color: '#f472b6', price: 55, desc: '敵の攻撃を受けるたびに 5 反撃ダメージを与える' },
-    { id: 'deep_heal',     name: '深海の癒し貝',   icon: '💖', color: '#20e3b2', price: 50, desc: 'バトル勝利時に HP +12 回復する' },
-    { id: 'venom_pearl',   name: '毒真珠の牙',     icon: '☠️', color: '#a3e635', price: 65, desc: 'ボールを敵に当てるたび ☠毒 +2（敵行動時に毒ダメージ）' },
-    { id: 'vampire_pearl', name: '吸血真珠',       icon: '🩸', color: '#fb7185', price: 70, desc: '敵に5回ボールを当てるたびに HP +2 回復' },
-    { id: 'storm_orb',     name: '雷撃オーブ',     icon: '⚡', color: '#fde047', price: 65, desc: '10コンボ達成ごとに敵へ 12 雷撃ダメージ！' },
-    { id: 'gold_magnet',   name: '黄金の羅針盤',   icon: '🪙', color: '#ffd97d', price: 45, desc: 'バトル勝利時の獲得ゴールドが +50% になる' }
+    { id: 'pearl_shield',  name: '聖騎士の紋章',   icon: '🛡️', color: '#70f5ff', price: 55, desc: '戦闘開始時に自動で 🛡シールド +10 を得る' },
+    { id: 'shell_flipper', name: 'ルーンの聖盾',   icon: '⚜️', color: '#38bdf8', price: 60, desc: 'フリッパーで弾くたびに 🛡シールド +1' },
+    { id: 'bubble_thorns', name: '茨の魔法障壁',   icon: '🌹', color: '#f472b6', price: 55, desc: '敵の攻撃を受けるたびに 5 反撃ダメージを与える' },
+    { id: 'deep_heal',     name: '女神の雫',       icon: '💖', color: '#2ee6a6', price: 50, desc: 'バトル勝利時に HP +12 回復する' },
+    { id: 'venom_pearl',   name: '毒蛇の魔石',     icon: '☠️', color: '#a3e635', price: 65, desc: 'オーブを敵に当てるたび ☠毒 +2（敵行動時に毒ダメージ）' },
+    { id: 'vampire_pearl', name: '紅蓮の吸血珠',   icon: '🩸', color: '#fb7185', price: 70, desc: '敵に5回オーブを当てるたびに HP +2 回復' },
+    { id: 'storm_orb',     name: '雷帝の宝玉',     icon: '⚡', color: '#fde047', price: 65, desc: '10コンボ達成ごとに敵へ 12 雷撃ダメージ！' },
+    { id: 'gold_magnet',   name: '黄金の羅針盤',   icon: '🪙', color: '#f5c542', price: 45, desc: 'バトル勝利時の獲得ゴールドが +50% になる' }
   ];
 
-  // ローグライク：深海モンスター図鑑（既存WebPを活用）
+  // ローグライク：王道ハイファンタジー敵モンスター一覧
   const ENEMY_POOL = {
     normal: [
-      { id: 'mitsukurizame',   name: 'ミツクリザメ',     img: 'mitsukurizame',   baseHp: 38,  atk: 6,  interval: 6.2, color: '#ff5c8a', intents: ['attack', 'attack', 'heavy'] },
-      { id: 'daiouika',        name: '深海ダイオウイカ', img: 'daiouika',        baseHp: 46,  atk: 7,  interval: 6.8, color: '#f472b6', intents: ['attack', 'defend', 'heavy'] },
-      { id: 'chochin_ankou',   name: '提灯アンコウ',     img: 'chochin_ankou',   baseHp: 42,  atk: 8,  interval: 7.2, color: '#ffd97d', intents: ['defend', 'heavy', 'attack'] },
-      { id: 'fukurounagi',     name: 'フクロウナギ',     img: 'fukurounagi',     baseHp: 40,  atk: 6,  interval: 5.8, color: '#a855f7', intents: ['poison_atk', 'attack', 'poison_atk'] },
-      { id: 'ryugu_no_tsukai', name: 'リュウグウの使い', img: 'ryugu_no_tsukai', baseHp: 52,  atk: 7,  interval: 7.0, color: '#38bdf8', intents: ['defend', 'attack', 'heavy'] }
+      { id: 'blue_slime',   name: '王冠ブルースライム', img: 'enemy_slime',  baseHp: 38,  atk: 6,  interval: 6.2, color: '#4cc9f0', intents: ['attack', 'attack', 'heavy'] },
+      { id: 'goblin_mage',  name: 'ゴブリン魔導士',     img: 'enemy_goblin', baseHp: 42,  atk: 7,  interval: 6.4, color: '#2ee6a6', intents: ['poison_atk', 'attack', 'heavy'] },
+      { id: 'rune_golem',   name: 'ルーンゴーレム',     img: 'enemy_golem',  baseHp: 50,  atk: 7,  interval: 7.0, color: '#f5c542', intents: ['defend', 'heavy', 'attack'] },
+      { id: 'mimic_chest',  name: 'ミミック宝箱',       img: 'enemy_mimic',  baseHp: 44,  atk: 8,  interval: 6.5, color: '#b388ff', intents: ['attack', 'defend', 'poison_atk'] }
     ],
     elite: [
-      { id: 'coelacanth',      name: '💀古代王シーラカンス', img: 'coelacanth',  baseHp: 78,  atk: 10, interval: 6.4, color: '#ffd97d', intents: ['defend', 'heavy', 'attack', 'defend'] },
-      { id: 'abyss_kraken',    name: '💀深淵クラーケン',     img: 'daiouika',    baseHp: 84,  atk: 11, interval: 6.0, color: '#ff4d6d', intents: ['attack', 'poison_atk', 'heavy'] }
+      { id: 'sanctum_gargoyle', name: '💀聖堂ガーゴイル',   img: 'enemy_gargoyle', baseHp: 78,  atk: 10, interval: 6.4, color: '#ff5c8a', intents: ['defend', 'heavy', 'attack', 'defend'] },
+      { id: 'arcane_knight',    name: '💀蒼炎の魔導騎士',   img: 'enemy_knight',   baseHp: 84,  atk: 11, interval: 6.0, color: '#4cc9f0', intents: ['attack', 'poison_atk', 'heavy'] }
     ],
     boss: {
-      id: 'abyss_leviathan', name: '👑深海の主・レヴィアタン', img: 'boss', baseHp: 185, atk: 14, interval: 6.2, color: '#ff3b6b', intents: ['attack', 'defend', 'heavy', 'poison_atk']
+      id: 'astral_dragon', name: '👑古龍アストラルドラゴン', img: 'enemy_dragon', baseHp: 185, atk: 14, interval: 6.2, color: '#f5c542', intents: ['attack', 'defend', 'heavy', 'poison_atk']
     }
   };
 
   // ローグライク：イベントマス（❓）の2択イベント
   const EVENT_POOL = [
     {
-      title: '❓ 沈没した海賊の宝箱',
-      desc: 'サンゴの隙間に古い宝箱が沈んでいる。封印の棘が巻かれているが、中には確かな魔力が眠っているようだ。',
+      title: '❓ 封印された竜の宝箱',
+      desc: '遺跡の奥に黄金の宝箱が眠っている。魔力の棘が巻かれているが、中には確かな古代秘宝が収められているようだ。',
       choices: [
-        { label: '棘を無視してこじ開ける', sub: 'HP -8 ／ 未所持レリック1個 ＆ 🪙+35G 獲得！', color: '#c084fc', action: 'chest_risk' },
-        { label: '周りの金貨だけ慎重に拾う', sub: 'ノーダメージで 🪙+30G 獲得', color: '#ffd97d', action: 'chest_safe' }
+        { label: '魔力の棘を振り切ってこじ開ける', sub: 'HP -8 ／ 未所持レリック1個 ＆ 🪙+35G 獲得！', color: '#c084fc', action: 'chest_risk' },
+        { label: '周囲の金貨だけ慎重に回収する', sub: 'ノーダメージで 🪙+30G 獲得', color: '#f5c542', action: 'chest_safe' }
       ]
     },
     {
-      title: '❓ 古代アクアリウムの祭壇',
-      desc: '青白く光る古代の祭壇が、真珠の力を高める代わりに生命力を求めている。',
+      title: '❓ 古代の星詠み祭壇',
+      desc: '星明かりが降り注ぐ古代祭壇が、ルーンオーブの威力を劇的に高める代わりに生命力を求めている。',
       choices: [
-        { label: '生命力を捧げて真珠を鍛える', sub: 'HP -10 ／ ボール基礎ダメージ 永続 +5!!', color: '#ff5c8a', action: 'altar_power' },
-        { label: '静かに祈って癒しを受ける', sub: 'HP +18 回復', color: '#20e3b2', action: 'altar_heal' }
+        { label: '生命力を捧げてオーブを覚醒させる', sub: 'HP -10 ／ オーブ基礎ダメージ 永続 +5!!', color: '#ff5c8a', action: 'altar_power' },
+        { label: '静かに祈って女神の癒やしを受ける', sub: 'HP +18 回復', color: '#2ee6a6', action: 'altar_heal' }
       ]
     },
     {
-      title: '❓ 深海の鍛冶貝',
-      desc: '巨大な真珠貝が「ゴールドを払えば真珠を極限まで磨いてやろう」と語りかけてくる。',
+      title: '❓ 彷徨うドワーフ鍛冶師',
+      desc: '伝説の鍛冶師が「金貨を払えばその魔力球を極限まで鍛え上げてやろう」と微笑んでいる。',
       choices: [
-        { label: '🪙45G 払って極限研磨する', sub: 'ボール基礎ダメージ +4（ゴールド不足時は+1）', color: '#fde047', action: 'smith_pay' },
-        { label: '防御の秘術を教わる（無料）', sub: '防御パーツの🛡シールド獲得量 +2 ＆ 最大HP +6', color: '#70f5ff', action: 'smith_shield' }
+        { label: '🪙45G 払って極限鍛造する', sub: 'オーブ基礎ダメージ +4（ゴールド不足時は+1）', color: '#fde047', action: 'smith_pay' },
+        { label: '聖盾の刻印を刻んでもらう（無料）', sub: '防御魔法陣の🛡シールド獲得量 +2 ＆ 最大HP +6', color: '#70f5ff', action: 'smith_shield' }
       ]
     }
   ];
 
-  // ボール種別スペック定義（ラン中のみ保持・同時に有効なのは1種のみ）
+  // オーブ種別スペック定義（冒険中のみ保持・同時に有効なのは1種のみ）
   const BALL_SPECS = {
     normal: {
       id: 'normal',
-      name: '通常真珠',
-      shortBadge: '⚪真珠',
+      name: 'ルーンオーブ',
+      shortBadge: '🔮魔力球',
       r: 9,
       gravityMult: 1.0,
       flipperRestBonus: 0,
@@ -682,15 +688,15 @@
       partScoreMult: 1.0,
       fishScoreMult: 1.0,
       fishRangeMult: 1.0,
-      color: '#e6f6ff',
-      glowColor: '#70f5ff',
+      color: '#fff6d6',
+      glowColor: '#4cc9f0',
       trailRgb: '112, 245, 255',
-      desc: '標準の真珠ボール（半径9）'
+      desc: '標準のルーンオーブ（半径9）'
     },
     heavy: {
       id: 'heavy',
-      name: '重真珠',
-      shortBadge: '⚫重真珠',
+      name: 'ミスリル鉄球',
+      shortBadge: '⚫ミスリル',
       r: 11,
       gravityMult: 1.0,
       flipperRestBonus: 0,
@@ -699,14 +705,14 @@
       fishScoreMult: 1.25,
       fishRangeMult: 1.0,
       color: '#ffd166',
-      glowColor: '#ff9e00',
-      trailRgb: '255, 209, 102',
-      desc: '半径11 / パーツ・魚スコア+25% / 発射最大パワー微減'
+      glowColor: '#f5c542',
+      trailRgb: '245, 197, 66',
+      desc: '半径11 / 魔法陣・精霊スコア+25% / 発射最大パワー微減'
     },
     bubble: {
       id: 'bubble',
-      name: '泡玉',
-      shortBadge: '🫧泡玉',
+      name: '精霊の風球',
+      shortBadge: '🍃風球',
       r: 8,
       gravityMult: 0.90,
       flipperRestBonus: 0.10,
@@ -715,14 +721,14 @@
       fishScoreMult: 1.0,
       fishRangeMult: 1.0,
       color: '#90e0ef',
-      glowColor: '#00f5d4',
-      trailRgb: '112, 245, 255',
+      glowColor: '#2ee6a6',
+      trailRgb: '114, 239, 221',
       desc: '半径8 / 重力×0.9 / フリッパー反発+10%'
     },
     glow: {
       id: 'glow',
-      name: '発光玉',
-      shortBadge: '🌟発光玉',
+      name: '星光の聖珠',
+      shortBadge: '🌟星光珠',
       r: 9,
       gravityMult: 1.0,
       flipperRestBonus: 0,
@@ -730,15 +736,15 @@
       partScoreMult: 1.0,
       fishScoreMult: 1.25,
       fishRangeMult: 1.40,
-      color: '#72efdd',
-      glowColor: '#38f9d7',
-      trailRgb: '56, 249, 215',
-      desc: '魚の取得範囲+40% / 魚スコア+25%'
+      color: '#ffe082',
+      glowColor: '#f5c542',
+      trailRgb: '255, 224, 130',
+      desc: '精霊の取得範囲+40% / 精霊スコア+25%'
     },
     split_pearl: {
       id: 'split_pearl',
-      name: '分裂真珠',
-      shortBadge: '🔮分裂真珠',
+      name: '幻影の魔球',
+      shortBadge: '🔮幻影球',
       r: 9,
       gravityMult: 1.0,
       flipperRestBonus: 0,
@@ -749,12 +755,12 @@
       color: '#f9a8d4',
       glowColor: '#f472b6',
       trailRgb: '244, 114, 182',
-      desc: 'パーツ4ヒットごとにミニボール自動分裂'
+      desc: '魔法陣4ヒットごとにミニオーブ自動分裂'
     },
     magnet_pearl: {
       id: 'magnet_pearl',
-      name: '磁石真珠',
-      shortBadge: '🧲磁石真珠',
+      name: '導きの星珠',
+      shortBadge: '🧲導星珠',
       r: 9,
       gravityMult: 1.0,
       flipperRestBonus: 0.04,
@@ -763,79 +769,79 @@
       fishScoreMult: 1.15,
       fishRangeMult: 1.15,
       color: '#fde68a',
-      glowColor: '#ff9e00',
-      trailRgb: '255, 158, 0',
-      desc: '魚・封印大貝・ジャックポットへ磁力吸引'
+      glowColor: '#f5c542',
+      trailRgb: '245, 197, 66',
+      desc: '敵モンスター・魔導宝箱・精霊へ磁力吸引'
     }
   };
 
-  // パーツ合成進化（化学反応）：別種パーツを重ねると変異パーツへ進化！
+  // 魔法陣錬成進化（合成）：別種魔法陣を重ねると伝説の変異魔法陣へ進化！
   const MUTATED_PARTS = {
     blast_jelly: {
       id: 'blast_jelly',
-      name: '爆裂クラゲ',
-      shortName: '爆裂クラゲ',
+      name: '爆炎精霊核',
+      shortName: '爆炎精霊核',
       icon: '💥',
       color: '#ff4d94',
-      subColor: '#72efdd',
+      subColor: '#f5c542',
       baseImg: 'mut_blast_jelly',
       basePt: 220,
-      desc: 'ヒットで周囲パーツを起爆しつつミニボールを四方に射出！'
+      desc: 'ヒットで周囲魔法陣を起爆しつつミニオーブを四方に射出！'
     },
     gravity_pearl: {
       id: 'gravity_pearl',
-      name: '重力真珠',
-      shortName: '重力真珠',
+      name: '星霊の重力核',
+      shortName: '星霊重力核',
       icon: '🌀',
       color: '#c084fc',
       subColor: '#70f5ff',
       baseImg: 'mut_gravity_pearl',
       basePt: 200,
-      desc: '近くのボールを重力で引き寄せ、連続ヒット後に高反発で弾く！'
+      desc: '近くのオーブを重力で引き寄せ、連続ヒット後に高反発で弾く！'
     },
     plasma_vent: {
       id: 'plasma_vent',
-      name: '雷流噴出孔',
-      shortName: '雷流噴出孔',
+      name: '星炎の魔導炉',
+      shortName: '星炎魔導炉',
       icon: '⚡',
       color: '#fde047',
-      subColor: '#20e3b2',
+      subColor: '#2ee6a6',
       baseImg: 'mut_plasma_vent',
       basePt: 210,
-      desc: '高速打ち上げ＋2ヒットごとにランダムな他パーツ2個へ雷撃連鎖！'
+      desc: '高速打ち上げ＋2ヒットごとにランダムな他魔法陣2個へ雷撃連鎖！'
     },
     vortex_reef: {
       id: 'vortex_reef',
-      name: '竜巻珊瑚',
-      shortName: '竜巻珊瑚',
+      name: '竜巻の聖環',
+      shortName: '竜巻の聖環',
       icon: '🌪️',
       color: '#fb923c',
-      subColor: '#00e5ff',
+      subColor: '#4cc9f0',
       baseImg: 'mut_vortex_reef',
       basePt: 180,
-      desc: '高速回転して周囲の深海魚を引き寄せ、ヒットでコンボ+2！'
+      desc: '高速回転して周囲の魔法精霊を引き寄せ、ヒットでコンボ+2！'
     },
     mirror_mine: {
       id: 'mirror_mine',
-      name: '鏡面機雷',
-      shortName: '鏡面機雷',
+      name: '鏡面ルーン陣',
+      shortName: '鏡面ルーン陣',
       icon: '💎',
       color: '#f43f5e',
-      subColor: '#ffd97d',
+      subColor: '#f5c542',
       baseImg: 'mut_mirror_mine',
       basePt: 160,
       desc: '鋭い反射で隣接起爆＋6秒間スコア+20%オーラ（最大3重）！'
     },
     electro_prism: {
       id: 'electro_prism',
-      name: '放電プリズム',
-      shortName: '放電プリズム',
+      name: '雷光プリズム',
+      shortName: '雷光プリズム',
       icon: '✨',
       color: '#38bdf8',
       subColor: '#f472b6',
       baseImg: 'mut_electro_prism',
       basePt: 190,
-      desc: '他パーツ発動で充電し、解放時にミニボール生成＋周囲感電起動！'
+      desc: '他魔法陣発動で魔力蓄積し、解放時にミニオーブ生成＋周囲感電起動！'
     }
   };
 
@@ -864,25 +870,25 @@
     return CARD_CATALOG.find(c => c.id === type) || null;
   }
 
-  // 封印された大貝（Mystery Shell）を割ったときの深海ハプニング5種
+  // 封印の魔導宝箱（Mystery Chest）を開けたときの魔法ハプニング5種
   const HAPPENING_DEFS = [
-    { id: 'pearl_storm',   name: 'マルチボール暴走!!', badge: '🫧暴走',     color: '#f472b6', duration: 0,    desc: 'ミニボール4球が一気に放出！盤面が大騒ぎ！' },
-    { id: 'anti_gravity',  name: '深海重力反転!!',     badge: '🙃重力反転', color: '#c084fc', duration: 8.0,  desc: '8秒間、重力が上向きに反転！上部パーツを連打せよ！' },
-    { id: 'all_overdrive', name: '全パーツ一斉起爆!!', badge: '⚡一斉起爆', color: '#fde047', duration: 0,    desc: '盤面の全パーツが連鎖起動！' },
-    { id: 'fish_rush',     name: '深海魚大群ラッシュ!!', badge: '🐟大群',   color: '#20e3b2', duration: 0,    desc: '深海魚5匹が一斉に出現！大量回収のチャンス！' },
-    { id: 'giant_pearl',   name: '巨大真珠タイム!!',   badge: '🧲巨大化',   color: '#ffd97d', duration: 10.0, desc: '10秒間、ボールが1.65倍に巨大化＆スコア×1.5！' }
+    { id: 'pearl_storm',   name: '幻影オーブ暴走!!',   badge: '🔮オーブ暴走', color: '#f472b6', duration: 0,    desc: 'ミニオーブ4球が一気に放出！盤面が魔法の嵐に！' },
+    { id: 'anti_gravity',  name: '星界重力反転!!',     badge: '🌌重力反転',   color: '#c084fc', duration: 8.0,  desc: '8秒間、重力が上向きに反転！上部魔法陣を連打せよ！' },
+    { id: 'all_overdrive', name: '全魔法陣一斉起動!!', badge: '⚡一斉起動',   color: '#fde047', duration: 0,    desc: '盤面の全魔法陣が連鎖起動！' },
+    { id: 'fish_rush',     name: '精霊大祝福ラッシュ!!', badge: '🧚精霊乱舞', color: '#2ee6a6', duration: 0,    desc: '魔法精霊5体が一斉に出現！大量祝福のチャンス！' },
+    { id: 'giant_pearl',   name: '巨星オーブタイム!!', badge: '🌟巨大化',     color: '#f5c542', duration: 10.0, desc: '10秒間、オーブが1.65倍に巨大化＆威力UP！' }
   ];
 
-  // ラウンドモディファイア定義（R1〜R8固定順、そのラウンド限り有効）
+  // フロア魔力環境モディファイア定義（F1〜F8）
   const ROUND_MODIFIERS = {
-    1: { id: 'none',         name: '通常海域',   badge: '',             desc: '特殊ルールなし（通常）', color: '#70f5ff' },
-    2: { id: 'current',      name: '海流',       badge: '🌊海流',       desc: '約6秒ごとに1.5秒間、横向きの海流がボールを押す（矢印で方向予告）', color: '#00e5ff' },
-    3: { id: 'fish_school',  name: '魚群',       badge: '🐟魚群',       desc: '魚の出現間隔が半分になり、同時出現の上限が4匹になる', color: '#20e3b2' },
-    4: { id: 'high_tide',    name: '満潮',       badge: '🌕満潮',       desc: 'このラウンド中、全パーツのスコアが ×1.25', color: '#ffd97d' },
-    5: { id: 'low_gravity',  name: '低重力',     badge: '🫧低重力',     desc: '重力が ×0.85（ボールがふわりと落ちる）', color: '#72efdd' },
-    6: { id: 'combo_keep',   name: 'コンボ持続', badge: '🔗コンボ持続', desc: 'ドレイン（落下）してもラウンド中はコンボがリセットされない', color: '#a855f7' },
-    7: { id: 'big_catch',    name: '大漁',       badge: '🎣大漁',       desc: 'このラウンド中、魚の取得スコアが ×2', color: '#ff9e00' },
-    8: { id: 'boss_current', name: '深海の主＋海流', badge: '👑ボス＋🌊海流', desc: '深海の主が出現 ＆ 約6秒ごとに横向きの海流が発生！', color: '#ff5c8a' }
+    1: { id: 'none',         name: '聖域の入口',   badge: '',             desc: '特殊魔力なし（通常）', color: '#70f5ff' },
+    2: { id: 'current',      name: '魔力の風',     badge: '🍃魔風',       desc: '約6秒ごとに1.5秒間、横向きの魔風がオーブを押す（矢印で方向予告）', color: '#4cc9f0' },
+    3: { id: 'fish_school',  name: '精霊の祝祭',   badge: '🧚精霊祭',     desc: '魔法精霊の出現間隔が半分になり、同時出現の上限が4体になる', color: '#2ee6a6' },
+    4: { id: 'high_tide',    name: '満月の魔力',   badge: '🌕満月',       desc: 'このフロア中、全魔法陣のスコアが ×1.25', color: '#f5c542' },
+    5: { id: 'low_gravity',  name: '星界の浮遊',   badge: '✨低重力',     desc: '重力が ×0.85（オーブがふわりと舞う）', color: '#72efdd' },
+    6: { id: 'combo_keep',   name: '不滅の連鎖',   badge: '🔗コンボ持続', desc: '落下してもバトル中はコンボがリセットされない', color: '#b388ff' },
+    7: { id: 'big_catch',    name: '精霊の恩寵',   badge: '✨精霊×2',     desc: 'このフロア中、精霊の獲得スコアが ×2', color: '#ff9e00' },
+    8: { id: 'boss_current', name: '古龍の嵐',     badge: '👑古龍＋🍃魔風', desc: '古龍アストラルドラゴン降臨 ＆ 約6秒ごとに魔力嵐が発生！', color: '#ff5c8a' }
   };
 
   function getRoundModifier(roundNum) {
@@ -891,47 +897,47 @@
     return ROUND_MODIFIERS[cycleIdx] || ROUND_MODIFIERS[1];
   }
 
-  // デッキ構築シナジー定義（効果・数値はそのまま、名称を深海テーマに）
+  // デッキ構築シナジー定義（効果・数値はそのまま、名称をハイファンタジーテーマに）
   const SYNERGY_DEFINITIONS = [
     {
       id: 'bumper_kingdom',
-      name: '珊瑚礁の楽園',
-      condText: '真珠貝＋枝珊瑚 合計3個以上',
-      effectText: '全バンパー（真珠貝・枝珊瑚）の基礎スコア +35% ＆ 水圧リング演出',
+      name: '聖域の結界陣',
+      condText: 'マナオーブ＋ルーンプリズム 合計3個以上',
+      effectText: '全バンパー（マナオーブ・ルーンプリズム）の基礎スコア +35% ＆ 魔力リング演出',
       check: (slots) => slots.filter(s => s && (s.type === 'bumper_circle' || s.type === 'bumper_tri')).length >= 3
     },
     {
       id: 'perpetual_engine',
-      name: '湧昇流サイクル',
-      condText: '熱水噴出孔1個以上 ＋ 海流の渦1個以上',
-      effectText: '熱水噴出孔と海流の渦の基礎スコア +40% ＆ 加速ブースト強化',
+      name: '剣風の疾駆',
+      condText: '戦士の聖剣1個以上 ＋ 風の魔法陣1個以上',
+      effectText: '戦士の聖剣と風の魔法陣の基礎スコア +40% ＆ 加速ブースト強化',
       check: (slots) => slots.some(s => s && s.type === 'kicker') && slots.some(s => s && s.type === 'spinner')
     },
     {
       id: 'dimensional_accel',
-      name: '深海大循環',
-      condText: '渦潮設置済 ＋ 海流の渦または岩礁',
-      effectText: '渦潮通過時にコンボ +3 ＆ 3秒間全スコア1.25倍オーラ',
+      name: '星界の転移循環',
+      condText: '次元ポータル設置済 ＋ 風の魔法陣または守護の聖壁',
+      effectText: '次元ポータル通過時にコンボ +3 ＆ 3秒間全スコア1.25倍オーラ',
       check: (slots) => slots.some(s => s && s.type === 'warp_gate') && slots.some(s => s && (s.type === 'spinner' || s.type === 'rebound_wall'))
     },
     {
       id: 'labyrinth_reflect',
-      name: '海底の迷宮礁',
-      condText: '岩礁 ＋ 枝珊瑚 合計3個以上',
-      effectText: '岩礁と枝珊瑚のヒット時にコンボが +2 ずつ上昇',
+      name: '迷宮の反射結界',
+      condText: '守護の聖壁 ＋ ルーンプリズム 合計3個以上',
+      effectText: '守護の聖壁とルーンプリズムのヒット時にコンボが +2 ずつ上昇',
       check: (slots) => slots.filter(s => s && (s.type === 'rebound_wall' || s.type === 'bumper_tri')).length >= 3
     },
     {
       id: 'master_craft',
-      name: '深淵の熟成',
-      condText: 'Lv2以上のパーツが盤面に2個以上',
-      effectText: 'Lv2以上のパーツすべての獲得スコア +25%',
+      name: '大魔導の熟達',
+      condText: 'Lv2以上の魔法陣が盤面に2個以上',
+      effectText: 'Lv2以上の魔法陣すべての獲得スコア +25%',
       check: (slots) => slots.filter(s => s && s.level >= 2).length >= 2
     },
     {
       id: 'full_spark',
-      name: '豊かなる生態系',
-      condText: '盤面に異なる4種類以上のパーツを設置',
+      name: '万象の魔法体系',
+      condText: '盤面に異なる4種類以上の魔法陣を設置',
       effectText: '全獲得スコアに +20% 乗算ボーナス',
       check: (slots) => new Set(slots.filter(Boolean).map(s => s.type)).size >= 4
     }
@@ -1493,18 +1499,18 @@
     spawnWaterRipple(187, 320, '#72efdd', 240);
     spawnWaterRipple(187, 320, '#ffd97d', 180);
     spawnParticles(187, 320, '#70f5ff', 36, 250);
-    showCenterBanner('🌊 AQUA BURST!!', '大波紋が全パーツ連鎖＆深海魚を一斉回収！', '#72efdd', 1.8);
+    showCenterBanner('✨ ASTRAL BURST!!', '星界の魔力波が全魔法陣連鎖＆精霊を一斉祝福！', '#f5c542', 1.8);
 
     // 1. 落ちそうなボールを上方へふんわり救出＆加速
     if (!state.ball.inLane && !state.ball.waitingLaunch) {
       state.ball.vy = Math.min(state.ball.vy, -460);
       state.ball.vx += (187 - state.ball.x) * 1.4;
     }
-    // 2. 盤面を泳いでいるすべての深海魚を一気に回収！
+    // 2. 盤面を舞っているすべての魔法精霊を一気に祝福回収！
     for (let i = state.activeFishes.length - 1; i >= 0; i--) {
       onCatchFish(state.activeFishes[i], i);
     }
-    // 3. 盤面の全パーツを連鎖起動！
+    // 3. 盤面の全魔法陣を連鎖起動！
     for (let j = 0; j < state.slots.length; j++) {
       if (state.slots[j]) {
         forceActivateSlot(j, j, 1);
@@ -1513,7 +1519,7 @@
     // 4. ローグライク戦闘：敵へ大ダメージ＋シールド獲得！
     if (state.battleEnemy && state.battleEnemy.hp > 0) {
       gainShield(12);
-      dealDamageToEnemy(state.ballDamage * 6, 187, 230, '#72efdd', '🌊BURST!');
+      dealDamageToEnemy(state.ballDamage * 6, 187, 230, '#f5c542', '✨BURST!');
     }
     updateHUD();
   }
@@ -1828,7 +1834,7 @@
 
     const token = state.runToken;
     if (state.round >= 8 && state.currentBattleType === 'boss') {
-      showCenterBanner('👑 深海の主を撃破!!', '全8層の深海踏破に成功した！', '#ffd97d', 2.2);
+      showCenterBanner('👑 古龍アストラルドラゴン討伐!!', '全8層の古代遺跡踏破に成功した！', '#f5c542', 2.2);
       setTimeout(() => {
         if (state.runToken === token && state.phase === 'CLEAR_ANIM') {
           showResultScreen(true);
@@ -1961,7 +1967,7 @@
 
     // ノードアイコン配置
     const iconMap = { battle: '⚔️', elite: '💀', shop: '🛒', rest: '⛺', event: '❓', boss: '👑' };
-    const titleMap = { battle: '通常バトル', elite: 'エリート（強敵・レリック確定）', shop: '海溝ショップ', rest: '深海の泉（回復/強化）', event: '深海イベント', boss: '深海の主（ボス）' };
+    const titleMap = { battle: '通常バトル', elite: 'エリート（強敵・秘宝確定）', shop: '魔導商店', rest: '女神の聖泉（回復/鍛造）', event: '遺跡イベント', boss: '古龍アストラルドラゴン（ボス）' };
 
     for (let f = 0; f < state.mapFloors.length; f++) {
       for (let i = 0; i < state.mapFloors[f].length; i++) {
@@ -2851,7 +2857,7 @@
         <div class="s-val">ROUND ${state.round}</div>
       </div>
       <div class="stat-cell">
-        <div class="s-lbl">今回回収した深海魚</div>
+        <div class="s-lbl">今回祝福した魔法精霊</div>
         <div class="s-val" style="color:var(--pearl-gold);">${state.caughtFishThisRun.length} 匹 (図鑑 ${getUnlockedFishCount()}/12)</div>
       </div>
       <div class="stat-cell">
@@ -3258,14 +3264,14 @@
     const subEl = document.getElementById('place-sub');
 
     if (card.id === 'upgrade_chip') {
-      titleEl.textContent = `【深海結晶】対象パーツを選択`;
-      subEl.textContent = `黄枠の既存パーツをタップして Lv+1（最大Lv3）`;
+      titleEl.textContent = `【賢者の結晶】強化する魔法陣を選択`;
+      subEl.textContent = `黄枠の既存魔法陣をタップして Lv+1（最大Lv3）`;
     } else if (card.id === 'warp_gate') {
       if (state.warpFirstSlot === null) {
-        titleEl.textContent = `【渦潮】1つ目のスロットを選択`;
-        subEl.textContent = `緑＝新規2か所 / 黄＝LvUP / 桃＝⚗合成進化!`;
+        titleEl.textContent = `【次元ポータル】1つ目のスロットを選択`;
+        subEl.textContent = `緑＝新規2か所 / 黄＝LvUP / 桃＝⚗錬成進化!`;
       } else {
-        titleEl.textContent = `【渦潮】2つ目の空きスロットを選択`;
+        titleEl.textContent = `【次元ポータル】2つ目の空きスロットを選択`;
         subEl.textContent = `出口の空きスロットをタップ（1つ目を再タップで解除）`;
       }
     } else {
@@ -4799,7 +4805,7 @@
         b.vy = -340;
         spawnShockwave(b.x, b.y, '#70f5ff', 38);
         spawnParticles(b.x, b.y, '#70f5ff', 10, 140);
-        spawnPopup(b.x, b.y, '🌊海流アシスト', '#70f5ff', 11.5);
+        spawnPopup(b.x, b.y, '✨魔風アシスト', '#f5c542', 11.5);
       }
     } else {
       state.stuckTimer = 0;
@@ -6446,7 +6452,7 @@
         nBar.classList.toggle('fever', state.feverTimer > 0);
       }
     } else {
-      if (enemyNameEl) enemyNameEl.textContent = '深海アクアリウム';
+      if (enemyNameEl) enemyNameEl.textContent = '古代魔法遺跡';
       if (scoreCurEl) scoreCurEl.textContent = state.totalScore.toLocaleString();
       if (scoreNormaEl) scoreNormaEl.textContent = 'PTS';
       if (intentHudEl) intentHudEl.textContent = '待機中';
@@ -6460,7 +6466,7 @@
       cBadge.classList.toggle('fever', state.feverTimer > 0);
     }
 
-    // 発動中の魚パッシブ効果バッジ表示（HUDの端にアイコン＋名前で小さく表示）
+    // 発動中の精霊パッシブ効果バッジ表示（HUDの端にアイコン＋名前で小さく表示）
     const fishBuffBar = document.getElementById('fish-buff-bar');
     if (fishBuffBar) {
       fishBuffBar.innerHTML = '';
@@ -6505,7 +6511,7 @@
     if (burstBtn) {
       const pctGauge = Math.floor(state.aquaGauge);
       const isReady = pctGauge >= 100 && state.phase === 'PLAY';
-      burstBtn.textContent = isReady ? '🌊BURST!' : `🌊${pctGauge}%`;
+      burstBtn.textContent = isReady ? '✨BURST!' : `✨${pctGauge}%`;
       burstBtn.classList.toggle('ready', isReady);
     }
 
@@ -6747,11 +6753,11 @@
             const g = FISH_GROUPS[gid];
             return `・<span class="syn-hl">${g.icon}【${g.name}】</span>: ${g.effectDesc}`;
           }).join('<br>')
-        : '・まだ魚パッシブは発動していません（泳ぐ深海魚に当てて回収しよう！）';
+        : '・まだ精霊の祝福は発動していません（舞う魔法精霊に当てて祝福を受けよう！）';
 
       const synHtml = state.activeSynergies.length > 0
         ? state.activeSynergies.map(s => `・<span class="syn-hl">【${s.name}】</span>: ${s.effectText}`).join('<br>')
-        : '・現在発動中の海流シナジーはありません';
+        : '・現在発動中の魔法陣シナジーはありません';
 
       const partsHtml = state.slots
         .map((s, idx) => {
@@ -6770,19 +6776,19 @@
             const r = RELIC_CATALOG.find(item => item.id === id);
             return r ? `・<span class="syn-hl">${r.icon}【${r.name}】</span>: ${r.desc}` : '';
           }).filter(Boolean).join('<br>')
-        : '・まだ深海レリックは所持していません（エリート撃破・ショップ・イベントで獲得）';
+        : '・まだ秘宝レリックは所持していません（エリート撃破・魔導商店・イベントで獲得）';
 
       document.getElementById('pause-stats').innerHTML = `
         <b>現在フロア</b>: FLOOR ${state.round} / 8 ｜ <b>❤️HP</b>: ${state.hp}/${state.maxHp} ｜ <b>🛡シールド</b>: ${state.shield}<br>
-        <b>⚔ボールATK</b>: ${state.ballDamage} (防御効率+${state.shieldBonus}) ｜ <b>🪙ゴールド</b>: ${state.gold}G<br>
-        <b>現在ボール</b>: <span class="syn-hl">${bSpec.shortBadge}</span> (${bSpec.desc}) ｜ <b>⚗合成発見</b>: ${discoveredFusionCount}/${FUSION_RECIPES.length}種<br><br>
+        <b>⚔オーブATK</b>: ${state.ballDamage} (防御効率+${state.shieldBonus}) ｜ <b>🪙ゴールド</b>: ${state.gold}G<br>
+        <b>現在オーブ</b>: <span class="syn-hl">${bSpec.shortBadge}</span> (${bSpec.desc}) ｜ <b>⚗錬成発見</b>: ${discoveredFusionCount}/${FUSION_RECIPES.length}種<br><br>
         <b>【🔮所持レリック (${state.relics.length}個)】</b><br>
         ${relicHtml}<br><br>
-        <b>【🐟発動中の深海魚パッシブ (${state.activeFishGroups.size}/5系統)】</b><br>
+        <b>【🧚発動中の魔法精霊パッシブ (${state.activeFishGroups.size}/5系統)】</b><br>
         ${fishHtml}<br><br>
         <b>【✨発動中の構築シナジー (${state.activeSynergies.length}個)】</b><br>
         ${synHtml}<br><br>
-        <b>【設置パーツ一覧 (全10スロット)】</b><br>
+        <b>【設置魔法陣一覧 (全10スロット)】</b><br>
         ${partsHtml || 'なし'}
       `;
       document.getElementById('ov-pause').classList.add('show');
