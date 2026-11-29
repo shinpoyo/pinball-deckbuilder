@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>弾む思いつき - 深海ピンボール×デッキ構築</title>
-<meta name="description" content="深海パーツを配置・強化して連鎖を組む、無料で遊べる物理ピンボール×デッキ構築ブラウザゲーム『弾む思いつき』。全8ラウンド＋エンドレス、12種の深海魚図鑑＆パッシブバフ、6種の構築シナジーを搭載。">
+<title>ルーンボール・クエスト - ファンタジー×ローグライクピンボール</title>
+<meta name="description" content="古代魔法遺跡を舞台に、ルーンオーブを弾き飛ばしてモンスターと戦う王道ハイファンタジー・ローグライクピンボール『ルーンボール・クエスト』。全8階層の分岐マップ、ボール強化、防御シールド、精霊図鑑、合成進化を搭載。">
 <link rel="canonical" href="https://shinpoyo.com/pinball-deckbuilder/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="shinpoyo">
-<meta property="og:title" content="弾む思いつき - 深海ピンボール×デッキ構築">
-<meta property="og:description" content="深海パーツを配置・強化して連鎖を組む物理ピンボール×デッキ構築ブラウザゲーム。全8ラウンド＋エンドレス、12種の深海魚図鑑つき。">
+<meta property="og:title" content="ルーンボール・クエスト - ファンタジー×ローグライクピンボール">
+<meta property="og:description" content="古代魔法遺跡を舞台に、ルーンオーブを弾き飛ばして古龍に挑む王道ハイファンタジー・ローグライクピンボール。">
 <meta property="og:url" content="https://shinpoyo.com/pinball-deckbuilder/">
 <meta property="og:image" content="https://shinpoyo.com/pinball-deckbuilder/assets/img/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#030916">
+<meta name="theme-color" content="#0b0f26">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -24,16 +24,16 @@
     <div class="hud-top">
       <div class="hud-group" style="gap:5px;">
         <span id="round-badge" class="round-badge">FLOOR 1/8</span>
-        <span id="hud-hp" class="rogue-pill hp" title="プレイヤーHP">❤️ 50/50</span>
-        <span id="hud-shield" class="rogue-pill shield" title="防御シールド">🛡 0</span>
-        <span id="hud-atk" class="rogue-pill atk" title="ボール基礎ダメージ">⚔ 3</span>
+        <span id="hud-hp" class="rogue-pill hp" title="冒険者HP">❤️ 50/50</span>
+        <span id="hud-shield" class="rogue-pill shield" title="魔法シールド">🛡 0</span>
+        <span id="hud-atk" class="rogue-pill atk" title="ルーンオーブ基礎ダメージ">⚔ 3</span>
         <span id="hud-gold" class="rogue-pill gold" title="所持ゴールド">🪙 0</span>
         <div id="balls-dots" style="display:none;"></div>
       </div>
       <div class="icon-btns">
-        <button id="btn-burst" class="icon-btn burst-btn" title="アクアバースト (W / E / タップ)：100%で敵に大ダメージ＋全パーツ連鎖！">🌊 0%</button>
-        <button id="btn-nudge" class="icon-btn nudge-btn" title="海流揺らし (Shift / X / タップ)">揺らす</button>
-        <button id="btn-bgm" class="icon-btn" title="深海BGM On/Off">🎵</button>
+        <button id="btn-burst" class="icon-btn burst-btn" title="アストラルバースト (W / E / タップ)：100%で敵に大ダメージ＋全魔法陣連鎖！">✨ 0%</button>
+        <button id="btn-nudge" class="icon-btn nudge-btn" title="魔力衝撃 (Shift / X / タップ)">衝撃</button>
+        <button id="btn-bgm" class="icon-btn" title="遺跡BGM On/Off">🎵</button>
         <button id="btn-mute" class="icon-btn" title="全サウンド ミュート切替">🔊</button>
         <button id="btn-pause" class="icon-btn" title="一時停止・所持レリック＆ビルド確認">⏸</button>
       </div>
@@ -41,17 +41,17 @@
     <div id="round-stepper" class="round-stepper" style="display:none;"></div>
     <div class="hud-mid">
       <div class="enemy-hud-area">
-        <span id="enemy-name-hud" class="enemy-name-hud">深海モンスター</span>
+        <span id="enemy-name-hud" class="enemy-name-hud">古代遺跡モンスター</span>
         <span id="score-current" class="score-current" style="font-size:12px;">40</span>
         <span id="score-norma" class="score-norma">/ 40 HP</span>
         <span id="enemy-intent-hud" class="enemy-intent-pill">⚔ 6 (6.0s)</span>
       </div>
       <div class="combo-area">
         <div id="fish-buff-bar" class="fish-buff-bar"></div>
-        <span id="ball-type-tag" class="fish-buff-pill" style="background:rgba(112,245,255,0.16); border-color:rgba(112,245,255,0.45); color:#e6f6ff;" title="現在の真珠ボール種別">⚪真珠</span>
-        <span id="mod-tag" class="fish-buff-pill" style="display:none; background:rgba(255,217,125,0.18); border-color:rgba(255,217,125,0.55); color:#ffd97d;"></span>
+        <span id="ball-type-tag" class="fish-buff-pill" style="background:rgba(112,245,255,0.16); border-color:rgba(245,197,66,0.5); color:#fff6d6;" title="現在のルーンオーブ種別">🔮魔力球</span>
+        <span id="mod-tag" class="fish-buff-pill" style="display:none; background:rgba(245,197,66,0.18); border-color:rgba(245,197,66,0.55); color:#ffe082;"></span>
         <span id="synergy-tag" class="synergy-tag" style="display:none;" title="クリックで発動中シナジー＆レリックを確認">✨SYNERGY 0</span>
-        <span id="boost-tag" class="boost-tag" style="display:none;">+0%</span>
+        <span id="boost-tag" class="boost-tag" style="display:none;">遺物×0</span>
         <span id="combo-badge" class="combo-badge">0 HIT</span>
       </div>
     </div>
@@ -64,20 +64,20 @@
   <div id="stage-wrap">
     <div id="place-banner">
       <div class="place-info">
-        <div id="place-title" class="place-title">深海パーツ配置フェーズ</div>
-        <div id="place-sub" class="place-sub">盤面のスロットをタップして配置・強化</div>
+        <div id="place-title" class="place-title">魔法陣・秘宝の配置フェーズ</div>
+        <div id="place-sub" class="place-sub">盤面の魔法陣スロットをタップして配置・強化</div>
       </div>
       <button id="btn-place-skip" class="skip-btn">スキップ</button>
     </div>
     <div id="overkill-bar">
       <div class="overkill-info">
         <span id="overkill-title" class="overkill-title">🔥 OVERKILL ×1.5 (6.0s)</span>
-        <span id="overkill-sub" class="overkill-sub">150%達成で次ドラフトの🎲リロール+1！</span>
+        <span id="overkill-sub" class="overkill-sub">150%達成で次報酬の🎲リロール+1！</span>
       </div>
       <button id="btn-overkill-next" class="overkill-next-btn">次へ ⏭</button>
     </div>
     <div id="aquarium-exit-bar">
-      <span class="aquarium-hint">🫧 水槽をタップすると波紋が広がり魚たちが寄ってきます</span>
+      <span class="aquarium-hint">✨ 聖域をタップすると魔力の波紋が広がり精霊たちが舞い寄ります</span>
       <button id="btn-aquarium-exit" class="overkill-next-btn">戻る</button>
     </div>
     <canvas id="game-canvas" width="420" height="660"></canvas>
@@ -85,8 +85,8 @@
     <!-- Title Overlay -->
     <div id="ov-title" class="overlay show">
       <div class="modal-box">
-        <div class="game-title">弾む思いつき</div>
-        <div class="game-subtitle">AQUARIUM ROGUELIKE PINBALL</div>
+        <div class="game-title">ルーンボール・クエスト</div>
+        <div class="game-subtitle">HIGH FANTASY ROGUELIKE PINBALL</div>
         <div class="records-box">
           <div class="rec-item">
             <span class="rec-label">HIGH SCORE</span>
@@ -94,67 +94,67 @@
           </div>
           <div class="rec-item">
             <span class="rec-label">CLEAR STATUS</span>
-            <span id="title-cleared" class="rec-val">未クリア</span>
+            <span id="title-cleared" class="rec-val">未踏破</span>
           </div>
           <div class="rec-item">
-            <span class="rec-label">深海魚図鑑</span>
-            <span id="title-zukan-count" class="rec-val" style="color:var(--aqua-bright);">0 / 12</span>
+            <span class="rec-label">精霊図鑑</span>
+            <span id="title-zukan-count" class="rec-val" style="color:var(--pearl-gold);">0 / 12</span>
           </div>
         </div>
         <div class="howto-box">
-          ・美しいアクアリウム水槽を舞台に、<b>1戦ずつ深海の敵を倒して全8層を踏破</b>するローグライク・ピンボール！<br>
-          ・ボールを敵に当てて<b>直接ダメージ（初期3→強化で+5等）</b>、防御パーツで<b>🛡シールド</b>を積み、敵の攻撃を防ごう！<br>
-          ・<span class="syn-hl">🗺️分岐マップ</span>でバトル・エリート・休憩・ショップを選び、<b>ボール強化＆レリック＆⚗合成進化</b>で最強ビルドを構築！
+          ・古代魔法遺跡を舞台に、<b>1戦ずつモンスターを倒して全8層を踏破し古龍に挑む</b>ローグライク・ピンボール！<br>
+          ・ルーンオーブを敵に当てて<b>直接ダメージ（初期3→強化で+5等）</b>、守護の魔法陣で<b>🛡シールド</b>を積んで反撃を防ごう！<br>
+          ・<span class="syn-hl">🗺️ダンジョンマップ</span>でバトル・エリート・聖泉・魔導商店を選び、<b>オーブ強化＆秘宝レリック＆⚗錬成進化</b>で最強ビルドを構築！
         </div>
-        <button id="btn-start" class="primary-btn">深海踏破へ出発 (NEW RUN)</button>
-        <button id="btn-aquarium-view" class="secondary-btn">🫧 アクアリウムを眺める</button>
-        <button id="btn-open-zukan-title" class="secondary-btn">🐟 深海魚図鑑を見る</button>
-        <button id="btn-practice" class="secondary-btn" style="display:none;">海溝エンドレス (R9〜)</button>
+        <button id="btn-start" class="primary-btn">⚔️ 冒険へ出発 (NEW QUEST)</button>
+        <button id="btn-aquarium-view" class="secondary-btn">✨ 古代聖域と精霊を眺める</button>
+        <button id="btn-open-zukan-title" class="secondary-btn">🧚 精霊図鑑を見る</button>
+        <button id="btn-practice" class="secondary-btn" style="display:none;">無限星界ダンジョン (F9〜)</button>
       </div>
     </div>
 
     <!-- Roguelike Branching Map Overlay -->
     <div id="ov-map" class="overlay">
       <div class="modal-box map-modal-box">
-        <div class="game-title" style="font-size:20px; margin-bottom:2px;">🗺️ 深海踏破マップ</div>
+        <div class="game-title" style="font-size:20px; margin-bottom:2px;">🗺️ 古代遺跡ダンジョンマップ</div>
         <div id="map-status-bar" class="map-status-bar">❤️ 50/50 ｜ ⚔ 3 ｜ 🪙 0 ｜ 🎁 0個</div>
         <div id="map-relics-bar" class="map-relics-bar"></div>
         <div id="map-canvas-wrap" class="map-canvas-wrap">
           <svg id="map-svg" class="map-svg"></svg>
           <div id="map-nodes" class="map-nodes"></div>
         </div>
-        <div class="map-legend">⚔バトル ／ 💀エリート ／ ⛺泉(回復/強化) ／ 🛒ショップ ／ ❓イベント ／ 👑ボス</div>
+        <div class="map-legend">⚔バトル ／ 💀エリート ／ ⛺聖泉(回復/鍛造) ／ 🛒商店 ／ ❓イベント ／ 👑古龍ボス</div>
       </div>
     </div>
 
     <!-- Shop Overlay -->
     <div id="ov-shop" class="overlay">
       <div class="modal-box">
-        <div class="game-title" style="font-size:21px; margin-bottom:2px;">🛒 海溝ショップ</div>
+        <div class="game-title" style="font-size:21px; margin-bottom:2px;">🛒 遺跡の魔導商店</div>
         <div id="shop-gold-info" class="draft-sub">所持ゴールド: 🪙 0 G</div>
         <div id="shop-items" class="cards-list" style="margin-bottom:10px;"></div>
-        <button id="btn-shop-leave" class="primary-btn">マップへ進む</button>
+        <button id="btn-shop-leave" class="primary-btn">ダンジョンマップへ進む</button>
       </div>
     </div>
 
     <!-- Rest Overlay -->
     <div id="ov-rest" class="overlay">
       <div class="modal-box">
-        <div class="game-title" style="font-size:21px; margin-bottom:4px;">⛺ 深海の癒しの泉</div>
-        <div id="rest-status" class="draft-sub">静かな光の泉で体力を回復するか、真珠を研磨して攻撃力を高めよう</div>
+        <div class="game-title" style="font-size:21px; margin-bottom:4px;">⛺ 女神の聖泉</div>
+        <div id="rest-status" class="draft-sub">聖なる光の泉で体力を癒やすか、ルーンオーブを鍛造して攻撃力を高めよう</div>
         <div class="cards-list">
           <div id="btn-rest-heal" class="card-item instant">
             <div class="card-icon" style="border-color:#20e3b2;">💖</div>
             <div class="card-body">
-              <div class="card-top"><span class="card-name" style="color:#20e3b2;">泉で休む（HP回復）</span><span class="card-type">回復</span></div>
+              <div class="card-top"><span class="card-name" style="color:#20e3b2;">聖泉で休む（HP回復）</span><span class="card-type">回復</span></div>
               <div id="rest-heal-desc" class="card-desc">最大HPの35%を回復する。</div>
             </div>
           </div>
           <div id="btn-rest-forge" class="card-item instant">
             <div class="card-icon" style="border-color:#ffd97d;">⚔️</div>
             <div class="card-body">
-              <div class="card-top"><span class="card-name" style="color:#ffd97d;">真珠を研磨する（攻撃強化）</span><span class="card-type">永続強化</span></div>
-              <div class="card-desc">ボール基礎ダメージを永続で <b>+3</b> する！</div>
+              <div class="card-top"><span class="card-name" style="color:#ffd97d;">ルーン鍛造（攻撃強化）</span><span class="card-type">永続強化</span></div>
+              <div class="card-desc">ルーンオーブの基礎ダメージを永続で <b>+3</b> する！</div>
             </div>
           </div>
         </div>
@@ -164,17 +164,17 @@
     <!-- Event Overlay -->
     <div id="ov-event" class="overlay">
       <div class="modal-box">
-        <div id="event-title" class="game-title" style="font-size:20px; margin-bottom:4px;">❓ 深海の出会い</div>
+        <div id="event-title" class="game-title" style="font-size:20px; margin-bottom:4px;">❓ 遺跡の不思議な出来事</div>
         <div id="event-desc" class="howto-box" style="text-align:left; margin-bottom:10px;"></div>
         <div id="event-choices" class="cards-list"></div>
       </div>
     </div>
 
-    <!-- Fish Encyclopedia (図鑑) Overlay -->
+    <!-- Spirit Encyclopedia (精霊図鑑) Overlay -->
     <div id="ov-zukan" class="overlay">
       <div class="modal-box">
-        <div class="game-title" style="font-size:21px;">深海魚図鑑</div>
-        <div id="zukan-subtitle" class="game-subtitle" style="margin-bottom:8px;">回収した深海生物の記録 (0 / 12)</div>
+        <div class="game-title" style="font-size:21px;">🧚 精霊図鑑</div>
+        <div id="zukan-subtitle" class="game-subtitle" style="margin-bottom:8px;">出会った魔法精霊たちの記録 (0 / 12)</div>
         <div id="zukan-grid" class="zukan-grid"></div>
         <button id="btn-close-zukan" class="primary-btn">閉じる</button>
       </div>
@@ -184,7 +184,7 @@
     <div id="ov-draft" class="overlay">
       <div class="modal-box">
         <div id="draft-header" class="draft-header">BATTLE VICTORY!</div>
-        <div id="draft-bonus-info" class="draft-sub">報酬カードを1枚選んでビルドを強化しよう</div>
+        <div id="draft-bonus-info" class="draft-sub">戦利品カードを1枚選んでビルドを強化しよう</div>
         <div id="draft-fish-buffs" style="width:100%; font-size:10.5px; color:var(--pearl-gold); margin-bottom:6px;"></div>
         <div class="peek-bar">
           <button id="btn-peek-board" class="util-btn">👁 盤面を確認</button>
@@ -197,9 +197,9 @@
     <!-- Pause / Build Info Overlay -->
     <div id="ov-pause" class="overlay">
       <div class="modal-box">
-        <div class="game-title" style="font-size:21px; margin-bottom:10px;">PAUSED / DEEP SEA LOG</div>
+        <div class="game-title" style="font-size:21px; margin-bottom:10px;">PAUSED / QUEST GRIMOIRE</div>
         <div id="pause-stats" class="howto-box" style="text-align:left; max-height:310px; overflow-y:auto;"></div>
-        <button id="btn-resume" class="primary-btn">深海へ戻る</button>
+        <button id="btn-resume" class="primary-btn">冒険へ戻る</button>
         <button id="btn-retire" class="secondary-btn">タイトルへ戻る</button>
       </div>
     </div>
@@ -207,8 +207,8 @@
     <!-- Result Overlay (Game Over / Clear) -->
     <div id="ov-result" class="overlay">
       <div class="modal-box">
-        <div id="res-title" class="game-title" style="font-size:25px;">GAME CLEAR!</div>
-        <div id="res-sub" class="game-subtitle">全8ラウンド制覇！深海の主を退けた！</div>
+        <div id="res-title" class="game-title" style="font-size:25px;">QUEST CLEAR!</div>
+        <div id="res-sub" class="game-subtitle">全8階層を踏破し、古龍アストラルドラゴンを討伐した！</div>
         <div class="records-box" style="flex-direction:column; gap:5px; margin-bottom:9px;">
           <div class="rec-item">
             <span class="rec-label">TOTAL SCORE</span>
@@ -221,9 +221,9 @@
           </div>
         </div>
         <div id="res-stats-grid" class="stats-grid"></div>
-        <button id="btn-endless" class="primary-btn" style="display:none; margin-bottom:6px; border-color:var(--pearl-gold);">★ 海溝エンドレスモード (R9〜) へ進む</button>
-        <button id="btn-retry" class="primary-btn">もう一度最初から潜る</button>
-        <button id="btn-open-zukan-result" class="secondary-btn">🐟 深海魚図鑑を見る</button>
+        <button id="btn-endless" class="primary-btn" style="display:none; margin-bottom:6px; border-color:var(--pearl-gold);">★ 無限星界ダンジョン (F9〜) へ挑む</button>
+        <button id="btn-retry" class="primary-btn">もう一度最初から挑む</button>
+        <button id="btn-open-zukan-result" class="secondary-btn">🧚 精霊図鑑を見る</button>
         <button id="btn-to-title" class="secondary-btn">タイトル画面へ</button>
       </div>
     </div>
